@@ -89,6 +89,10 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   .subnav a{ flex:1; text-align:center; padding:9px 4px; font-size:.95rem; font-weight:500; color:var(--ink); }
   :root{ --head:108px; }
 }
+@media (max-width:899.98px) and (max-height:480px){
+  .subnav{ display:none; }
+  :root{ --head:68px; }
+}
 
 /* 종이 한 장 + 날짜 꼬리표 */
 .ch{ position:relative; }
@@ -134,12 +138,16 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .toc .lead{ flex:1; min-width:16px; border-bottom:1px dotted var(--dot); transform:translateY(-6px); }
 .toc .what{ flex:none; color:var(--mute); font-size:.97rem; }
 @media (hover:hover){ .toc li a:hover .day{ color:var(--rose); } }
-@media (max-width:419.98px){ .toc .what{ display:none; } }
+@media (max-width:419.98px){ .toc .what, .toc .lead{ display:none; } }
 
 /* 장 본문 */
 .lede{ margin-top:12px; color:var(--body); }
 .small{ font-size:.93rem; color:var(--mute); }
 .ph{ margin-top:26px; }
+.ph figcaption{ margin-top:8px; font-size:.9rem; color:var(--mute); }
+.sets{ margin-top:12px; display:grid; gap:2px; color:var(--body); }
+.sets li{ padding-left:14px; position:relative; }
+.sets li::before{ content:""; position:absolute; left:0; top:.8em; width:6px; height:6px; background:var(--rose); clip-path:var(--oct); }
 .ph img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); }
 .ph.two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .ph.two img{ aspect-ratio:1/1; }
@@ -148,7 +156,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .menu dt{ flex:1; min-width:0; display:flex; align-items:baseline; gap:10px; color:var(--ink); }
 .menu dt::after{ content:""; flex:1; min-width:16px; border-bottom:1px dotted var(--dot); transform:translateY(-6px); }
 .menu dd{ flex:none; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
-.menu + .small, .lede + .small{ margin-top:10px; }
+.menu + .small, .lede + .small, .sets + .small{ margin-top:10px; }
 .more{ display:inline-flex; align-items:center; gap:6px; margin-top:20px; font-size:.97rem; font-weight:600; color:var(--rose); border-bottom:1px solid currentColor; line-height:1.5; }
 
 /* 주문 안내 */
@@ -257,13 +265,17 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
     <p class="tag" aria-hidden="true">백일 · 첫돌</p>
     <div class="page reveal">
       <h2 id="baek-title">백일 · 첫돌 상차림</h2>
-      <p class="lede">9구 조각설기+ 오색송편+수수팥떡</p>
+      <ul class="sets">
+        <li>세트2 (9구 조각설기+ 오색송편+수수팥떡)</li>
+        <li>세트3 (16구 조각설기+ 오색송편+수수팥떡)</li>
+        <li>세트4 (25구 조각설기+ 오색송편+수수팥떡)</li>
+      </ul>
       <p class="small">수수팥떡ㅡ인절미 변경 가능</p>
       <div class="ph two">
         <img src="hc-baek.webp" width="720" height="720" loading="lazy" alt="百 글자 조각설기 9구와 팔각 용기의 오색송편 · 수수팥떡" />
         <img src="hc-dol.webp" width="720" height="720" loading="lazy" alt="첫돌 글자 조각설기 9구와 팔각 용기의 오색송편 · 수수팥떡" />
       </div>
-      <dl class="menu"><div><dt>상차림떡</dt><dd>90,000원</dd></div></dl>
+      <dl class="menu"><div><dt>상차림떡 (네이버 가격표)</dt><dd>90,000원</dd></div></dl>
       <a class="more" href="https://m.blog.naver.com/silvernm/223262156584" target="_blank" rel="noopener">상차림 · 선물구성 가격안내 <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -272,14 +284,14 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
     <p class="tag" aria-hidden="true">답례</p>
     <div class="page reveal">
       <h2 id="dap-title">답례떡</h2>
-      <figure class="ph"><img src="hc-dap.webp" width="1000" height="750" loading="lazy" alt="첫돌 글자 설기와 꽃 모양 떡을 담은 4구 답례떡 상자" /></figure>
+      <figure class="ph"><img src="hc-dap2.webp" width="1000" height="750" loading="lazy" alt="첫돌 글자 설기와 꽃 모양 떡을 담은 4구 답례떡 상자" /></figure>
       <dl class="menu">
         <div><dt>2구 답례떡</dt><dd>4,500원</dd></div>
         <div><dt>3구 답례떡</dt><dd>6,200원</dd></div>
         <div><dt>4구답례떡</dt><dd>7,700원</dd></div>
         <div><dt>꿀떡+설기(7.5cm)</dt><dd>6,000원</dd></div>
       </dl>
-      <p class="small">2 · 3 · 4구 최소주문수량 18개</p>
+      <p class="small">2 · 3 · 4구 최소주문수량 18개<br />꿀떡+설기 최소수량 25개</p>
       <a class="more" href="https://m.blog.naver.com/silvernm/222693640535" target="_blank" rel="noopener">답례품 가격 안내 <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -290,9 +302,9 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
       <h2 id="sg-title">상견례선물</h2>
       <figure class="ph"><img src="hc-sg.webp" width="1000" height="750" loading="lazy" alt="흰 보자기에 오색 끈과 노리개로 묶은 떡 선물" /></figure>
       <dl class="menu">
-        <div><dt>9구 백설기 (꿀설기 +3000)</dt><dd>27,000원</dd></div>
+        <div><dt>9구 백설기 (꿀설기&nbsp;+3000)</dt><dd>27,000원</dd></div>
         <div><dt>오색송편</dt><dd>32,000원</dd></div>
-        <div><dt>인절미 (단호박카스테라, 흑임자)</dt><dd>32,000원</dd></div>
+        <div><dt>인절미 (단호박카스테라,&nbsp;흑임자)</dt><dd>32,000원</dd></div>
       </dl>
       <p class="small">그외 바람떡,곶감단지 등 원하시는 구성 선택가능<br />보자기,노리개, 메세지 카드 + 5,000원</p>
       <a class="more" href="https://m.blog.naver.com/silvernm/223262156584" target="_blank" rel="noopener">상차림 · 선물구성 가격안내 <span aria-hidden="true">↗</span></a>
@@ -318,7 +330,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
     <p class="tag" aria-hidden="true">명절 · 선물</p>
     <div class="page reveal">
       <h2 id="gift-title">우드상자 선물세트</h2>
-      <figure class="ph"><img src="hc-gift.webp" width="1000" height="750" loading="lazy" alt="우드상자에 나눠 담은 꽃 모양 떡 · 인절미 · 카스테라 고물 떡" /></figure>
+      <figure class="ph"><img src="hc-gift.webp" width="1000" height="750" loading="lazy" alt="우드상자에 나눠 담은 꽃 모양 떡 · 인절미 · 카스테라 고물 떡" /><figcaption>우드상자 선물세트 예시</figcaption></figure>
       <dl class="menu">
         <div><dt>이북식인절미 21개입</dt><dd>45,000원</dd></div>
         <div><dt>색단자 우드상자 16개입</dt><dd>69,500원</dd></div>
@@ -371,7 +383,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   <section class="ch" id="visit" aria-labelledby="visit-title">
     <p class="tag" aria-hidden="true">오시는 길</p>
     <div class="page reveal">
-      <h2 id="visit-title">대전 서구 <span class="nw">정림동로 13</span> 1층</h2>
+      <h2 id="visit-title">대전 서구 <span class="nw">정림동로 13 1층</span></h2>
       <p class="addr-sub">정림동 주민센터 맞은편 <span class="nw">CU편의점 앞 1층</span></p>
       <dl class="info">
         <div>
@@ -398,7 +410,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
     <a class="logo" href="#top" aria-label="후케이크 HOO CAKE 처음으로"><b>후케이크</b><small lang="en">HOO CAKE</small></a>
     <div class="foot-row">
       <p>대전 서구 <span class="nw">정림동로 13</span> 1층 · <a class="nw" href="tel:01064046815">010-6404-6815</a></p>
-      <p>월 ~ 금 <span class="nw">09:00 - 18:00</span> · 토 <span class="nw">09:00 - 16:00</span> · 일 <span class="nw">09:00 - 14:00</span></p>
+      <p><span class="nw">월 ~ 금 09:00 - 18:00</span> · <span class="nw">토 09:00 - 16:00</span> · <span class="nw">일 09:00 - 14:00</span></p>
     </div>
     <p class="foot-links">
       <a href="https://www.instagram.com/hoocake_nami" target="_blank" rel="noopener">인스타그램</a>
