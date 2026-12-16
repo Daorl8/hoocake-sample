@@ -56,6 +56,12 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
   --ko:"HC Ko",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --ser:"HC Gowun","HC Ko",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --r:2px; --col:760px; --pad:clamp(20px,6vw,76px);
+  /* 커튼: 흰 시어 커튼 주름(R=G=B) — 주기가 다른 세로 주름 두 겹 + 위 봉 그늘 + 가운데 빛 */
+  --curtain:
+    linear-gradient(180deg, rgba(0,0,0,.07) 0, rgba(0,0,0,0) 150px),
+    radial-gradient(ellipse 70% 60% at 50% 35%, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,.7) 22px, rgba(255,255,255,0) 46px, rgba(0,0,0,.05) 70px, rgba(255,255,255,0) 92px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(0,0,0,.035) 34px, rgba(255,255,255,.45) 70px, rgba(0,0,0,0) 104px, rgba(0,0,0,0) 137px);
   --oct:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);
 }
 body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-size:17px; line-height:1.85; }
@@ -95,7 +101,10 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .tag{ display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; padding:5px 14px 5px 12px; border:1px solid var(--rose); border-radius:var(--r); font-family:var(--ser); font-weight:700; font-size:1rem; letter-spacing:.08em; color:var(--rose); line-height:1.5; }
 .tag::before{ content:""; width:8px; height:8px; background:var(--rose); clip-path:var(--oct); }
 @media (min-width:1000px){
-  body{ background:var(--desk); }
+  html{ background:var(--desk); }
+  body{ background:transparent; }
+  body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--curtain), var(--desk); }
+  .tag{ background:var(--paper); }
   .ch{ display:grid; grid-template-columns:minmax(0,1fr) var(--col) minmax(0,1fr); }
   .page{ grid-column:2; grid-row:1; border-left:1px solid var(--line); border-right:1px solid var(--line); }
   .ch + .ch .page{ border-top:1px solid var(--line); }
@@ -105,6 +114,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 
 /* 인사(첫 장) */
 .hello{ text-align:center; }
+@media (max-width:999.98px){ .hello{ background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)), var(--curtain), var(--desk); } }
 .kicker{ font-size:.95rem; font-weight:600; color:var(--rose); letter-spacing:.04em; }
 .hello h1{ margin-top:10px; font-family:var(--ser); font-weight:700; font-size:clamp(2.6rem,8vw,4rem); line-height:1.15; color:var(--ink); letter-spacing:.01em; }
 .hello .en{ margin-top:8px; font-size:.82rem; font-weight:500; letter-spacing:.32em; color:var(--mute); }
